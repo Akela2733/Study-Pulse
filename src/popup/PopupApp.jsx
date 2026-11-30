@@ -56,20 +56,36 @@ export default function PopupApp() {
   const [activeTab, setActiveTab] = useState(null);
   const [view, setView] = useState('hub'); // 'hub' | 'summary' | 'settings'
   const [showModeOpts, setShowModeOpts] = useState(true);
-  const [apiSaved, setApiSaved] = useState(false);
   const [dailyUsage, setDailyUsage] = useState(0);
   const [checkingQuota, setCheckingQuota] = useState(false);
-  const [showKey, setShowKey] = useState(false);
+  const [apiKeyDraft, setApiKeyDraft] = useState('');
+  const [editingApiKey, setEditingApiKey] = useState(false);
   const [summarizing, setSummarizing] = useState(false);
   const [summaryResult, setSummaryResult] = useState(null);
   const [errorMsg, setErrorMsg] = useState(null);
   const [onboardingStep, setOnboardingStep] = useState(null);
   const quotaLimit = Math.max(1, Number(settings.ai_daily_quota_limit) || 20);
   const quotaPercent = Math.min(100, Math.round((dailyUsage / quotaLimit) * 100));
+  const hasSavedApiKey = Boolean(settings.gemini_api_key?.trim());
 
   const saveSetting = (patch) => {
     setSettings((prev) => ({ ...prev, ...patch }));
     chrome?.storage?.local?.set(patch);
+  };
+
+  const saveApiKey = () => {
+    const apiKey = apiKeyDraft.trim();
+    if (!apiKey) return;
+
+    saveSetting({ gemini_api_key: apiKey });
+    setApiKeyDraft('');
+    setEditingApiKey(false);
+  };
+
+  const clearApiKey = () => {
+    saveSetting({ gemini_api_key: '' });
+    setApiKeyDraft('');
+    setEditingApiKey(false);
   };
 
   const refreshDailyUsage = async () => {
@@ -395,40 +411,66 @@ export default function PopupApp() {
               <span>GEMINI AI ENGINE</span>
             </div>
             <label className="sp-field-label">API Key</label>
-            <div className="sp-key-row">
-              <input
-                type={showKey ? 'text' : 'password'}
-                className="sp-input"
-                value={settings.gemini_api_key}
-                onChange={(e) => setSettings((s) => ({ ...s, gemini_api_key: e.target.value }))}
-                placeholder="Paste your Gemini API key..."
-              />
-              <button type="button" className="sp-mini-btn" onClick={() => setShowKey((v) => !v)}>
-                {showKey ? 'Hide' : 'Show'}
-              </button>
-            </div>
+            {hasSavedApiKey && !editingApiKey ? (
+              <div className="sp-api-key-saved" role="status" aria-label="API key saved and hidden">
+                <span className="sp-api-key-status"><KeyRound size={14} /> Key saved</span>
+                <span className="sp-api-key-mask" aria-hidden="true">••••••••••••••••</span>
+              </div>
+            ) : (
+              <div className="sp-key-row">
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  className="sp-input"
+                  value={apiKeyDraft}
+                  onChange={(e) => setApiKeyDraft(e.target.value)}
+                  placeholder={hasSavedApiKey ? 'Enter replacement Gemini API key...' : 'Paste your Gemini API key...'}
+                  aria-label={hasSavedApiKey ? 'Replacement Gemini API key' : 'Gemini API key'}
+                />
+              </div>
+            )}
+            <p className="sp-api-key-help">The saved value is hidden here, but a key used directly by the extension is still accessible to its user. Use a backend proxy for a shared key.</p>
             <div className="sp-btn-pair">
-              <button
-                type="button"
-                className="sp-btn-secondary"
-                onClick={() => saveSetting({ gemini_api_key: '' })}
-              >
-                Clear Key
-              </button>
-              <button
-                type="button"
-                className="sp-btn-primary"
-                onClick={() => {
-                  saveSetting({ gemini_api_key: settings.gemini_api_key });
-                  setApiSaved(true);
-                  setTimeout(() => setApiSaved(false), 1800);
-                }}
-              >
-                {apiSaved ? 'Saved!' : 'Save Key'}
-              </button>
+              {hasSavedApiKey && !editingApiKey ? (
+                <>
+                  <button
+                    type="button"
+                    className="sp-btn-secondary"
+                    onClick={() => {
+                      setApiKeyDraft('');
+                      setEditingApiKey(true);
+                    }}
+                  >
+                    Change Key
+                  </button>
+                  <button type="button" className="sp-btn-primary" onClick={clearApiKey}>
+                    Remove Key
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="sp-btn-secondary"
+                    onClick={() => {
+                      setApiKeyDraft('');
+                      setEditingApiKey(false);
+                    }}
+                  >
+                    {hasSavedApiKey ? 'Cancel' : 'Clear'}
+                  </button>
+                  <button
+                    type="button"
+                    className="sp-btn-primary"
+                    disabled={!apiKeyDraft.trim()}
+                    onClick={saveApiKey}
+                  >
+                    Save Key
+                  </button>
+                </>
+              )}
             </div>
           </div>
-
           <div className="sp-panel-card">
             <div className="sp-card-kicker">
               <Sparkles size={13} />

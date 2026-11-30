@@ -430,6 +430,21 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 .sp-quota-limit input:focus { outline: 1px solid var(--primary); }
 .sp-quota-refreshing { animation: spSpin 0.8s linear infinite; }
 .sp-key-row { display: flex; gap: 6px; }
+.sp-api-key-saved {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg-inset);
+}
+.sp-api-key-status { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 10px; }
+.sp-api-key-status svg { color: var(--accent); }
+.sp-api-key-mask { color: var(--text-muted); font: 11px/1 'JetBrains Mono', monospace; letter-spacing: .1em; }
+.sp-api-key-help { color: var(--text-muted); font-size: 9px; line-height: 1.45; }
 .sp-input {
   flex: 1;
   height: 36px;
@@ -459,6 +474,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 }
 .sp-btn-primary { background: var(--primary-grad); border: none; color: var(--sp-on-primary); }
 .sp-btn-secondary { background: var(--bg-inset); border: 1px solid var(--border); color: var(--text); }
+.sp-btn-primary:disabled { opacity: .55; cursor: not-allowed; }
 
 .sp-shortcuts-grid {
   display: grid;
