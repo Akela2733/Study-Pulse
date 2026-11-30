@@ -1,0 +1,52 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+
+:root,
+:host {
+  color-scheme: dark;
+  --sp-background: #08090B;
+  --sp-surface: #101317;
+  --sp-elevated: #15191F;
+  --sp-primary: #2F66DC;
+  --sp-text: #F5F6F8;
+  --sp-secondary: #A6ACB5;
+  --sp-inset: #090B0E;
+  --sp-border: #252A31;
+  --sp-on-primary: #FFFFFF;
+
+  --sp-surface-secondary: var(--sp-elevated);
+  --sp-text-primary: var(--sp-text);
+  --sp-text-secondary: var(--sp-secondary);
+  --sp-accent: var(--sp-primary);
+  --sp-accent-soft: #5B86E5;
+  --sp-border-color: var(--sp-border);
+  --sp-status-positive: #20B26B;
+  --sp-shadow-raised: 7px 7px 16px rgba(0, 0, 0, .72);
+  --sp-shadow-lifted: 11px 11px 24px rgba(0, 0, 0, .76);
+  --sp-shadow-inset: inset 5px 5px 10px rgba(0, 0, 0, .72);
+  --sp-font-heading: "Plus Jakarta Sans", sans-serif;
+  --sp-font-body: "Inter", sans-serif;
+  --sp-font-mono: "JetBrains Mono", monospace;
+}
+
+.light-theme {
+  color-scheme: light;
+  --sp-background: #F5F7FA;
+  --sp-surface: #FFFFFF;
+  --sp-elevated: #FFFFFF;
+  --sp-primary: #2F66DC;
+  --sp-text: #20242C;
+  --sp-secondary: #737985;
+  --sp-inset: #F3F5F8;
+  --sp-border: #E5E8EC;
+  --sp-on-primary: #FFFFFF;
+  --sp-surface-secondary: var(--sp-elevated);
+  --sp-text-primary: var(--sp-text);
+  --sp-text-secondary: var(--sp-secondary);
+  --sp-accent: var(--sp-primary);
+  --sp-accent-soft: #5B86E5;
+  --sp-border-color: var(--sp-border);
+  --sp-status-positive: #20B26B;
+  --sp-shadow-raised: 0 8px 18px rgba(0, 0, 0, .16);
+  --sp-shadow-lifted: 0 12px 26px rgba(0, 0, 0, .2);
+  --sp-shadow-inset: inset 0 2px 6px rgba(0, 0, 0, .12);
+}

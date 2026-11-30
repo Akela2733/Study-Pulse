@@ -1,0 +1,6 @@
+node_modules/
+dist/
+website-dist/
+public/assets/pdf.worker.mjs
+public/branding/studypulse-extension.zip
+references/exam-ghost-tester-build.zip
