@@ -2168,28 +2168,29 @@ body:has(.sp-site.light-theme) { background: var(--sp-background); color: var(--
   .sp-hero { min-height: auto; grid-template-columns: 1fr; gap: 20px; padding-block: 74px 30px; }
   .sp-hero h1 { margin-top: 21px; font-size: clamp(58px, 12vw, 78px); }
   .sp-hero-description { max-width: 480px; }
-  .sp-study-intro-pin { min-height: 0; padding: 36px 16px 56px; }
+  .sp-study-intro-pin { min-height: 0; padding: 20px 10px 40px; }
   .sp-study-intro-copy {
-    width: auto;
-    max-width: 100%;
-    margin-top: 20px !important;
-    font-size: clamp(16px, 4.25vw, 19px);
-    line-height: 1.65;
+    width: max-content;
+    max-width: none;
+    margin-top: 14px !important;
+    font-size: clamp(15px, 4vw, 18px);
+    line-height: 1.8;
     letter-spacing: -.03em;
-    white-space: normal;
+    white-space: nowrap;
+    text-align: left;
   }
   .sp-study-intro-stack {
-    display: grid;
-    width: fit-content;
-    max-width: 100%;
-    margin: .45em 0;
-    gap: .85em .65em;
-    vertical-align: initial;
+    display: inline-grid;
+    width: auto;
+    max-width: none;
+    margin: 0 .2em;
+    gap: .4em .2em;
+    vertical-align: -.12em;
   }
   .sp-study-intro-copy > .sp-study-intro-chip {
-    display: table;
-    max-width: 100%;
-    margin: .45em 0;
+    display: inline-block;
+    max-width: none;
+    margin: 0;
   }
   .sp-study-intro-chip { box-shadow: 4px 5px 0 rgba(0, 0, 0, .26); }
   .sp-study-intro-scroll { right: 22px; bottom: 20px; font-size: 7px; }
@@ -2230,6 +2231,22 @@ body:has(.sp-site.light-theme) { background: var(--sp-background); color: var(--
     width: auto;
     white-space: normal;
     will-change: auto;
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .sp-study-intro-copy { text-align: center; }
+  .sp-study-intro-stack {
+    display: grid;
+    width: fit-content;
+    max-width: 100%;
+    margin: .45em auto;
+    gap: .85em .65em;
+    vertical-align: initial;
+  }
+  .sp-study-intro-copy > .sp-study-intro-chip {
+    display: table;
+    max-width: 100%;
+    margin: .45em auto;
   }
 }
 

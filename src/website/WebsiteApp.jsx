@@ -547,7 +547,7 @@ export default function WebsiteApp() {
         onUpdate: (self) => revealWords(heroWords, self.progress),
       });
       const studyPulseIntroSection = site.querySelector('.sp-study-intro');
-      if (!isSmallScreen && !prefersReducedMotion && studyPulseIntroSection) {
+      if (!prefersReducedMotion && studyPulseIntroSection) {
         const track = studyPulseIntroSection.querySelector('.sp-study-intro-copy');
         const pin = studyPulseIntroSection.querySelector('.sp-study-intro-pin');
         const header = site.querySelector('.sp-site-header');
@@ -560,7 +560,9 @@ export default function WebsiteApp() {
               trigger: studyPulseIntroSection,
               pin,
               start: () => `top top+=${Math.round(header?.getBoundingClientRect().height ?? 73)}`,
-              end: () => `+=${window.innerWidth + track.scrollWidth}`,
+              end: () => `+=${isSmallScreen
+                ? Math.max(200, Math.min(window.innerWidth + track.scrollWidth, window.innerWidth * 0.65))
+                : window.innerWidth + track.scrollWidth}`,
               scrub: true,
               invalidateOnRefresh: true,
             },
