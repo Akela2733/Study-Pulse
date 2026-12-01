@@ -558,11 +558,13 @@ export default function WebsiteApp() {
             ease: 'none',
             scrollTrigger: {
               trigger: studyPulseIntroSection,
-              pin,
-              start: () => `top top+=${Math.round(header?.getBoundingClientRect().height ?? 73)}`,
-              end: () => `+=${isSmallScreen
-                ? Math.max(200, Math.min(window.innerWidth + track.scrollWidth, window.innerWidth * 0.65))
-                : window.innerWidth + track.scrollWidth}`,
+              pin: isSmallScreen ? false : pin,
+              start: () => isSmallScreen
+                ? 'top bottom'
+                : `top top+=${Math.round(header?.getBoundingClientRect().height ?? 73)}`,
+              end: () => isSmallScreen
+                ? 'bottom top'
+                : `+=${window.innerWidth + track.scrollWidth}`,
               scrub: true,
               invalidateOnRefresh: true,
             },
