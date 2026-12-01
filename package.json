@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "dev:website": "vite --config vite.config.website.js",
-    "build": "node scripts/copy-pdf-worker.mjs && vite build && vite build --config vite.config.content.js",
-    "build:website": "vite build --config vite.config.website.js",
+    "dev": "node init && vite",
+    "dev:website": "node init && vite --config vite.config.website.js",
+    "build": "node init && node scripts/copy-pdf-worker.mjs && vite build && vite build --config vite.config.content.js",
+    "build:website": "node init && vite build --config vite.config.website.js",
     "preview": "vite preview"
   },
   "dependencies": {
