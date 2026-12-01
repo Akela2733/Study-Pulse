@@ -547,7 +547,7 @@ export default function WebsiteApp() {
         onUpdate: (self) => revealWords(heroWords, self.progress),
       });
       const studyPulseIntroSection = site.querySelector('.sp-study-intro');
-      if (!prefersReducedMotion && studyPulseIntroSection) {
+      if (!isSmallScreen && !prefersReducedMotion && studyPulseIntroSection) {
         const track = studyPulseIntroSection.querySelector('.sp-study-intro-copy');
         const pin = studyPulseIntroSection.querySelector('.sp-study-intro-pin');
         const header = site.querySelector('.sp-site-header');
@@ -585,7 +585,7 @@ export default function WebsiteApp() {
       window.cancelAnimationFrame(refreshFrame);
       context.revert();
     };
-  }, []);
+  }, [isSmallScreen]);
 
   useEffect(() => {
     if (isSmallScreen && featureScrollLockedRef.current) unlockFeatureScroll();
