@@ -27,6 +27,8 @@ import {
 import { DEFAULT_SETTINGS } from '../shared/constants.js';
 import { getDailyUsage } from '../shared/storage.js';
 
+const WEBSITE_URL = 'https://study-pulse-eight.vercel.app/';
+
 const SOLVER_PROFILES = [
   {
     id: 'invisible',
@@ -216,6 +218,15 @@ export default function PopupApp() {
     }
   };
 
+  const handleOpenWebsite = async () => {
+    try {
+      await chrome.tabs.create({ url: WEBSITE_URL });
+      window.close();
+    } catch (err) {
+      setErrorMsg(err.message || 'The StudyPulse website could not be opened.');
+    }
+  };
+
   const handleSummarizePage = async () => {
     if (!activeTab?.id) {
       setErrorMsg('No active webpage detected. Open a webpage first.');
@@ -355,12 +366,11 @@ export default function PopupApp() {
         <div className="sp-brand-group">
           <div className="sp-brand-meta">
             <span className="sp-popup-wordmark-wrap">
-              <img className="sp-popup-wordmark" src="/branding/studypulse-wordmark.png" alt="StudyPulse" />
+              <img className="sp-popup-wordmark" src="/branding/StudyPulse%20Education%20Logo%20light%20theme.png" alt="StudyPulse" />
               <img
-                className="sp-popup-wordmark sp-popup-wordmark-study-white"
-                src="/branding/studypulse-wordmark.png"
-                alt=""
-                aria-hidden="true"
+                className="sp-popup-wordmark sp-popup-wordmark-dark"
+                src="/branding/StudyPulse%20Education%20Logo.png"
+                alt="StudyPulse"
               />
             </span>
             <div className="sp-domain-pill">
@@ -371,10 +381,10 @@ export default function PopupApp() {
         </div>
 
         <div className="sp-top-actions">
-          {view === 'settings' || view === 'about' ? (
+          {view === 'settings' ? (
             <button className="sp-back-btn btn-back-header" onClick={() => setView('hub')}>
               <ChevronLeft size={15} />
-              <span>{view === 'about' ? 'Back' : 'Done'}</span>
+              <span>Done</span>
             </button>
           ) : (
             <>
@@ -395,7 +405,7 @@ export default function PopupApp() {
               <button className="sp-icon-btn" title="Settings & API Key" onClick={() => setView('settings')}>
                 <Settings size={15} />
               </button>
-              <button className="sp-icon-btn" title="About StudyPulse" onClick={() => setView('about')}>
+              <button className="sp-icon-btn" title="Open StudyPulse website" onClick={handleOpenWebsite}>
                 <Info size={15} />
               </button>
             </>
@@ -569,55 +579,6 @@ export default function PopupApp() {
             </div>
           </div>
         </div>
-      ) : view === 'about' ? (
-        <main className="sp-about-page">
-          <section className="sp-about-hero">
-            <span className="sp-about-kicker"><Sparkles size={13} /> A calmer way to study</span>
-            <h2>Meet StudyPulse</h2>
-            <p>
-              A study companion that brings explanations, writing tools, page summaries, and
-              personal study notes together right where you learn.
-            </p>
-          </section>
-
-          <section className="sp-about-section" aria-labelledby="sp-about-tools">
-            <div className="sp-about-section-heading">
-              <span className="sp-about-index">01</span>
-              <h3 id="sp-about-tools">What you can do</h3>
-            </div>
-            <div className="sp-about-features">
-              <article className="sp-about-feature">
-                <span className="sp-about-feature-icon"><BrainCircuit size={16} /></span>
-                <div><h4>Understand</h4><p>Ask questions about your study material and get clear, contextual explanations.</p></div>
-              </article>
-              <article className="sp-about-feature">
-                <span className="sp-about-feature-icon"><FileText size={16} /></span>
-                <div><h4>Work with content</h4><p>Summarise pages and PDFs, improve writing, and check grammar in one workspace.</p></div>
-              </article>
-              <article className="sp-about-feature">
-                <span className="sp-about-feature-icon"><BookOpen size={16} /></span>
-                <div><h4>Keep learning</h4><p>Collect notes and turn what you learn into flashcards and quizzes.</p></div>
-              </article>
-            </div>
-          </section>
-
-          <section className="sp-about-section" aria-labelledby="sp-about-start">
-            <div className="sp-about-section-heading">
-              <span className="sp-about-index">02</span>
-              <h3 id="sp-about-start">Get started</h3>
-            </div>
-            <ol className="sp-about-steps">
-              <li><span>1</span><p>Open any study page, document, or PDF.</p></li>
-              <li><span>2</span><p>Choose <strong>Snip a question</strong> or open <strong>Study Studio</strong>.</p></li>
-              <li><span>3</span><p>Chat, summarise, write, or save useful ideas as notes.</p></li>
-            </ol>
-          </section>
-
-          <footer className="sp-about-footer">
-            <span className="sp-about-index">STUDYPULSE</span>
-            <span>Developed by <strong>Team MORAI</strong></span>
-          </footer>
-        </main>
       ) : (
         <div className={`sp-main-wrap ${settings.extension_active ? '' : 'is-off'}`}>
           <div className="sp-main-content" aria-hidden={!settings.extension_active}>

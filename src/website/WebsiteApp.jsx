@@ -29,17 +29,19 @@ import {
   Star,
   Sun,
   Languages,
+  Volume2,
+  VolumeX,
   X,
   Zap,
 } from 'lucide-react';
 import FluidInkField from './FluidInkField.jsx';
-import StudyStory from './StudyStory.jsx';
+import walkthroughVideoUrl from './extension-guideline.mp4';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const navigation = [
   ['Features', '#features'],
-  ['How it works', '#how-it-works'],
+  ['How it works', '#walkthrough'],
   ['Use cases', '#use-cases'],
   ['Pricing', '#pricing'],
   ['About', '#about'],
@@ -159,10 +161,10 @@ function HeroWord({ text, delay, accent = false }) {
 function Brand() {
   return (
     <a className="sp-brand" href="#home" aria-label="StudyPulse home">
-      <img className="sp-brand-wordmark" src="/studypulse-wordmark.png" alt="" />
+      <img className="sp-brand-wordmark" src="/StudyPulse%20Education%20Logo%20light%20theme.png" alt="" />
       <img
-        className="sp-brand-wordmark-study-white"
-        src="/studypulse-wordmark.png"
+        className="sp-brand-wordmark-dark"
+        src="/StudyPulse%20Education%20Logo.png"
         alt=""
         aria-hidden="true"
       />
@@ -187,12 +189,12 @@ function ExtensionScreenPreview({ activeScreen, setActiveScreen }) {
         <div className="sp-preview-brand">
           <img
             className="sp-preview-studypulse-logo"
-            src="/studypulse-wordmark.png"
+            src="/StudyPulse%20Education%20Logo%20light%20theme.png"
             alt="StudyPulse"
           />
           <img
-            className="sp-preview-wordmark-study-white"
-            src="/studypulse-wordmark.png"
+            className="sp-preview-wordmark-dark"
+            src="/StudyPulse%20Education%20Logo.png"
             alt=""
             aria-hidden="true"
           />
@@ -371,6 +373,9 @@ export default function WebsiteApp() {
   );
   const [featuresExpanded, setFeaturesExpanded] = useState(false);
   const [activeFeatureIndex, setActiveFeatureIndex] = useState(0);
+  const [walkthroughMessage, setWalkthroughMessage] = useState('');
+  const [isWalkthroughMuted, setIsWalkthroughMuted] = useState(false);
+  const [isWalkthroughVisible, setIsWalkthroughVisible] = useState(false);
   const siteRef = useRef(null);
   const featureSectionRef = useRef(null);
   const featureOpenRef = useRef(null);
@@ -379,6 +384,7 @@ export default function WebsiteApp() {
   const featureOrbitRef = useRef(null);
   const featureDetailRef = useRef(null);
   const howStepsRef = useRef(null);
+  const walkthroughVideoRef = useRef(null);
   const useCaseListRef = useRef(null);
   const useCaseScrollDirectionRef = useRef(1);
 
@@ -817,6 +823,50 @@ export default function WebsiteApp() {
   }, [lightTheme]);
 
   useEffect(() => {
+    const video = walkthroughVideoRef.current;
+    const section = video?.closest('#walkthrough');
+    if (!video || !section) return undefined;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsWalkthroughVisible(entry.isIntersecting);
+    }, { threshold: 0.1 });
+
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      video.pause();
+    };
+  }, []);
+
+  useEffect(() => {
+    const video = walkthroughVideoRef.current;
+    if (!video) return undefined;
+    if (!isWalkthroughVisible) {
+      video.pause();
+      return undefined;
+    }
+
+    video.play().catch((error) => {
+      if (error.name === 'NotAllowedError') {
+        video.muted = true;
+        setIsWalkthroughMuted(true);
+        video.play().catch((mutedError) => {
+          if (mutedError.name !== 'AbortError') {
+            console.error('Unable to autoplay the muted StudyPulse walkthrough video.', mutedError);
+            setWalkthroughMessage('The walkthrough could not start automatically.');
+          }
+        });
+        setWalkthroughMessage('Autoplay is muted by your browser. Use the speaker button to enable sound.');
+      } else if (error.name !== 'AbortError') {
+        console.error('Unable to play the StudyPulse walkthrough video.', error);
+        setWalkthroughMessage('The walkthrough could not start automatically.');
+      }
+    });
+
+    return undefined;
+  }, [isWalkthroughVisible]);
+
+  useEffect(() => {
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) themeColor.setAttribute('content', lightTheme ? '#F5F7FA' : '#08090B');
   }, [lightTheme]);
@@ -1016,7 +1066,7 @@ export default function WebsiteApp() {
             </p>
             <div className="sp-hero-actions">
               <a className="sp-button" href="#tools">Explore StudyPulse <ArrowRight size={16} /></a>
-              <a className="sp-button sp-button-secondary" href="#how-it-works"><Play size={15} /> See how it works</a>
+              <a className="sp-button sp-button-secondary" href="#walkthrough"><Play size={15} /> See how it works</a>
             </div>
             <div className="sp-hero-benefits">
               <span><Zap size={16} /> Intelligent question analysis</span>
@@ -1064,7 +1114,46 @@ export default function WebsiteApp() {
           ))}
         </section>
 
-        <StudyStory lightTheme={lightTheme} />
+        <section className="sp-walkthrough-section sp-container" id="walkthrough">
+          <div className="sp-walkthrough-heading" data-reveal>
+            <SectionLabel>Guided walkthrough</SectionLabel>
+            <h2>See StudyPulse <span>in action.</span></h2>
+            <p>Watch how to use the extension and explore its study tools. The video starts automatically when it comes into view.</p>
+          </div>
+          <div className="sp-walkthrough-frame">
+            <video
+              ref={walkthroughVideoRef}
+              autoPlay={isWalkthroughVisible}
+              playsInline
+              preload="metadata"
+              aria-label="StudyPulse extension walkthrough"
+              onPlay={() => {
+                if (!isWalkthroughMuted) setWalkthroughMessage('');
+              }}
+            >
+              <source src={walkthroughVideoUrl} type="video/mp4" />
+              Your browser does not support video playback.
+            </video>
+            <button
+              className="sp-walkthrough-sound"
+              type="button"
+              aria-label={isWalkthroughMuted ? 'Enable walkthrough sound' : 'Mute walkthrough'}
+              title={isWalkthroughMuted ? 'Enable sound' : 'Mute sound'}
+              onClick={() => {
+                const video = walkthroughVideoRef.current;
+                if (!video) return;
+                video.muted = !video.muted;
+                setIsWalkthroughMuted(video.muted);
+                setWalkthroughMessage(video.muted ? 'Walkthrough sound is muted.' : '');
+              }}
+            >
+              {isWalkthroughMuted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+            </button>
+          </div>
+          <p className="sp-walkthrough-status" role="status" aria-live="polite">
+            {walkthroughMessage}
+          </p>
+        </section>
 
         <section className="sp-section sp-container sp-feature-section" id="features" ref={featureSectionRef}>
           <div className="sp-section-heading" data-reveal>
@@ -1365,7 +1454,7 @@ export default function WebsiteApp() {
         <div className="sp-footer-top" data-reveal>
           <div className="sp-footer-brand"><Brand /><p>Understand. Learn. Grow.</p></div>
           <div className="sp-footer-column"><strong>Product</strong><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#about">About</a></div>
-          <div className="sp-footer-column"><strong>Resources</strong><a href="#faq">FAQ</a><a href="#how-it-works">How it works</a><a href="#tools">Study tools</a></div>
+          <div className="sp-footer-column"><strong>Resources</strong><a href="#faq">FAQ</a><a href="#walkthrough">How it works</a><a href="#tools">Study tools</a></div>
           <div className="sp-footer-column"><strong>Company</strong><a href="#about">Team MORAI</a><a href="#about">Contact</a></div>
         </div>
         <div className="sp-footer-bottom">

@@ -101,7 +101,12 @@ export default function AssistantApp({
   };
 
   const logoSrc = typeof chrome !== 'undefined' && chrome.runtime?.getURL ? chrome.runtime.getURL('icons/icon48.png') : '/icons/icon48.png';
-  const wordmarkSrc = typeof chrome !== 'undefined' && chrome.runtime?.getURL ? chrome.runtime.getURL('branding/studypulse-wordmark.png') : '/branding/studypulse-wordmark.png';
+  const lightWordmarkSrc = typeof chrome !== 'undefined' && chrome.runtime?.getURL
+    ? chrome.runtime.getURL('branding/StudyPulse Education Logo light theme.png')
+    : '/branding/StudyPulse%20Education%20Logo%20light%20theme.png';
+  const darkWordmarkSrc = typeof chrome !== 'undefined' && chrome.runtime?.getURL
+    ? chrome.runtime.getURL('branding/StudyPulse Education Logo.png')
+    : '/branding/StudyPulse%20Education%20Logo.png';
   const currentTabMeta = TABS.find((t) => t.id === activeTab) || TABS[0];
 
   if (collapsed && embedded) {
@@ -187,12 +192,11 @@ export default function AssistantApp({
         <header className="eg-topbar" onPointerDown={onDragHeaderPointerDown}>
           <div className="sp-topbar-leading">
             <span className="sp-studio-wordmark-wrap">
-              <img className="sp-studio-wordmark" src={wordmarkSrc} alt="StudyPulse" />
+              <img className="sp-studio-wordmark" src={lightWordmarkSrc} alt="StudyPulse" />
               <img
-                className="sp-studio-wordmark sp-studio-wordmark-study-white"
-                src={wordmarkSrc}
-                alt=""
-                aria-hidden="true"
+                className="sp-studio-wordmark sp-studio-wordmark-dark"
+                src={darkWordmarkSrc}
+                alt="StudyPulse"
               />
             </span>
             <div className="sp-header-info">

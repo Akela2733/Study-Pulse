@@ -269,8 +269,9 @@
 .sp-topbar-leading { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
 .sp-studio-wordmark-wrap { position: relative; display: inline-block; flex: 0 0 auto; line-height: 0; }
 .sp-studio-wordmark { display: block; width: 112px; height: auto; flex: 0 0 auto; padding: 3px 5px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg-primary); box-shadow: var(--sp-shadow-raised); }
-.sp-studio-wordmark-study-white { display: none; }
-.eg-app:not(.light-theme) .sp-studio-wordmark-study-white {
+.sp-studio-wordmark-dark { display: none; }
+.eg-app:not(.light-theme) .sp-studio-wordmark-wrap { height: 37.33px; }
+.eg-app:not(.light-theme) .sp-studio-wordmark-dark {
   position: absolute;
   inset: 0;
   display: block;
@@ -281,11 +282,10 @@
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  filter: brightness(0) invert(1);
-  clip-path: inset(0 32% 0 29%);
   object-fit: contain;
   pointer-events: none;
 }
+.eg-app:not(.light-theme) .sp-studio-wordmark:not(.sp-studio-wordmark-dark) { visibility: hidden; }
 .sp-header-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .sp-header-title-row { display: flex; align-items: center; gap: 7px; }
 .eg-brand-title { font-weight: 800; font-size: 1.08em; white-space: nowrap; letter-spacing: -0.01em; }
