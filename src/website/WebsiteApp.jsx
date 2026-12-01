@@ -1016,7 +1016,7 @@ export default function WebsiteApp() {
             >
               {lightTheme ? <Moon size={16} /> : <Sun size={16} />}
             </button>
-            <a className="sp-button sp-button-small" href="#tools">Get started <ArrowRight size={14} /></a>
+            <a className="sp-button sp-button-small" href="#tools">Add to Chrome <ArrowRight size={14} /></a>
             <button
               className="sp-menu-toggle"
               type="button"
@@ -1032,7 +1032,7 @@ export default function WebsiteApp() {
       </header>
 
       <main>
-        <section className="sp-hero sp-container" id="home">
+        <section className="sp-hero" id="home">
           <FluidInkField />
           <div className="sp-hero-copy" data-reveal="hero-copy">
             <SectionLabel>Your intelligent learning companion</SectionLabel>
@@ -1081,7 +1081,7 @@ export default function WebsiteApp() {
 
         <section className="sp-study-intro" id="what-is-studypulse" aria-label="What is StudyPulse?">
           <div className="sp-study-intro-pin">
-            <div className="sp-study-intro-content">
+            <div className="sp-study-intro-content sp-container">
               <SectionLabel>What is StudyPulse?</SectionLabel>
               <p className="sp-study-intro-copy">
                 StudyPulse makes learning{' '}
@@ -1445,22 +1445,28 @@ export default function WebsiteApp() {
         </section>
 
         <section className="sp-bottom-cta sp-container" data-reveal>
-          <div><h2>Your next step towards <span>smarter learning</span> starts here.</h2><p>Explore a more connected way to understand questions, discover ideas, and learn with confidence.</p></div>
-          <a className="sp-button" href="#tools">Get started <ArrowRight size={15} /></a>
+          <div className="sp-bottom-cta-copy">
+            <span className="sp-bottom-cta-eyebrow"><Sparkles size={14} aria-hidden="true" /> Ready to learn smarter?</span>
+            <h2>Your next step towards <span>smarter learning</span> starts here.</h2>
+            <p>Explore a more connected way to understand questions, discover ideas, and learn with confidence.</p>
+          </div>
+          <a className="sp-button" href="#tools">Add to Chrome <ArrowRight size={15} /></a>
         </section>
       </main>
 
-      <footer className="sp-footer sp-container">
-        <div className="sp-footer-top" data-reveal>
-          <div className="sp-footer-brand"><Brand /><p>Understand. Learn. Grow.</p></div>
-          <div className="sp-footer-column"><strong>Product</strong><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#about">About</a></div>
-          <div className="sp-footer-column"><strong>Resources</strong><a href="#faq">FAQ</a><a href="#walkthrough">How it works</a><a href="#tools">Study tools</a></div>
-          <div className="sp-footer-column"><strong>Company</strong><a href="#about">Team MORAI</a><a href="#about">Contact</a></div>
-        </div>
-        <div className="sp-footer-bottom">
-          <span>© {new Date().getFullYear()} StudyPulse. All rights reserved.</span>
-          <span>Designed and developed with care by <strong>Team MORAI.</strong></span>
-          <a href="#home"><ArrowDown className="sp-back-to-top" size={14} /> Back to top</a>
+      <footer className="sp-footer">
+        <div className="sp-footer-inner sp-container">
+          <div className="sp-footer-top" data-reveal>
+            <div className="sp-footer-brand"><Brand /><p>Understand. Learn. Grow.</p></div>
+            <div className="sp-footer-column"><strong>Product</strong><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#about">About</a></div>
+            <div className="sp-footer-column"><strong>Resources</strong><a href="#faq">FAQ</a><a href="#walkthrough">How it works</a><a href="#tools">Study tools</a></div>
+            <div className="sp-footer-column"><strong>Company</strong><a href="#about">Team MORAI</a><a href="#about">Contact</a></div>
+          </div>
+          <div className="sp-footer-bottom">
+            <span>© {new Date().getFullYear()} StudyPulse. All rights reserved.</span>
+            <span>Designed and developed with care by <strong>Team MORAI.</strong></span>
+            <a href="#home"><ArrowDown className="sp-back-to-top" size={14} /> Back to top</a>
+          </div>
         </div>
       </footer>
     </div>
