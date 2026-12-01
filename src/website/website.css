@@ -2173,10 +2173,14 @@ body:has(.sp-site.light-theme) { background: var(--sp-background); color: var(--
     width: auto;
     max-width: 100%;
     margin-top: 20px !important;
-    font-size: clamp(26px, 7vw, 34px);
-    line-height: 1.2;
+    font-size: clamp(17px, 4.8vw, 22px);
+    line-height: 1.55;
     white-space: normal;
   }
+  .sp-study-intro-stack { display: contents; }
+  .sp-study-intro-copy .sp-study-intro-stack-main .sp-study-intro-chip,
+  .sp-study-intro-copy > .sp-study-intro-chip { transform: none; }
+  .sp-study-intro-chip { box-shadow: 0 2px 8px rgba(0, 0, 0, .22); }
   .sp-study-intro-scroll { right: 22px; bottom: 20px; font-size: 7px; }
   .sp-device-wrap { padding: 8px 0; }
   .sp-highlight-bar { margin-top: 8px; padding: 16px 0; }
