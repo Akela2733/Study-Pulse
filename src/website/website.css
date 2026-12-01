@@ -2173,10 +2173,13 @@ body:has(.sp-site.light-theme) { background: var(--sp-background); color: var(--
     width: auto;
     max-width: 100%;
     margin-top: 20px !important;
-    font-size: clamp(17px, 4.8vw, 22px);
-    line-height: 1.55;
+    font-size: clamp(16px, 4.25vw, 19px);
+    line-height: 1.65;
+    letter-spacing: -.03em;
     white-space: normal;
   }
+  .sp-study-intro-stack { gap: .55em .45em; vertical-align: middle; }
+  .sp-study-intro-chip { box-shadow: 4px 5px 0 rgba(0, 0, 0, .26); }
   .sp-study-intro-scroll { right: 22px; bottom: 20px; font-size: 7px; }
   .sp-device-wrap { padding: 8px 0; }
   .sp-highlight-bar { margin-top: 8px; padding: 16px 0; }
